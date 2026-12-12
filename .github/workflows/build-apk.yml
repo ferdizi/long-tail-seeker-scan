@@ -1,0 +1,53 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      # No lockfile ships with the template and local resolution timed out on
+      # the dev VM, so first builds resolve here; the generated lockfile is
+      # uploaded as an artifact to be committed, after which this becomes npm ci.
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-lock
+          path: package-lock.json
+          if-no-files-found: warn
+
+      - name: Expo prebuild (generate android/)
+        run: npx expo prebuild -p android --no-install
+        env:
+          CI: "1"
+
+      - name: Build release APK (JS bundled, debug-keystore signed)
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Show APK info
+        run: |
+          ls -lh android/app/build/outputs/apk/release/
+          file android/app/build/outputs/apk/release/*.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seeker-scan-release-apk
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
