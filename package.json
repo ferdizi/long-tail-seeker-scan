@@ -13,10 +13,11 @@
     "lint": "expo lint --fix",
     "lint:check": "expo lint",
     "start": "expo start",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "test": "node --test test/verdict.test.mjs"
   },
-  "displayName": "Seeker Scan example",
-  "description": "A Solana mobile app template with Expo, React Native, Solana Kit, Mobile Wallet Adapter actions, and Uniwind.",
+  "displayName": "Seeker Scan",
+  "description": "Scan before you buy: Solana token risk verdicts from CoinGecko data, Mobile Wallet Adapter connect/sign.",
   "usecase": "Mobile",
   "keywords": [
     "expo",
@@ -29,7 +30,7 @@
     "wallet-ui"
   ],
   "main": "./index.js",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "dependencies": {
     "@expo/metro-runtime": "~58.0.15",
     "@expo/vector-icons": "^15.0.2",
@@ -68,7 +69,8 @@
     "tailwind-merge": "^3.4.0",
     "tailwind-variants": "^3.2.2",
     "tailwindcss": "~4.1.16",
-    "uniwind": "^1.7.0"
+    "uniwind": "^1.7.0",
+    "expo-camera": "~58.0.15"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",

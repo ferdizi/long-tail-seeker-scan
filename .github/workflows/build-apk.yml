@@ -8,6 +8,11 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Baked into the JS bundle at build time. Set the PROXY_BASE repository
+      # variable once the shared CoinGecko proxy is live; empty = app asks
+      # for the proxy URL at runtime and shows an honest error state.
+      EXPO_PUBLIC_PROXY_BASE: ${{ vars.PROXY_BASE }}
     steps:
       - uses: actions/checkout@v4
 
@@ -32,14 +37,38 @@ jobs:
           path: package-lock.json
           if-no-files-found: warn
 
+      - name: Unit tests (verdict logic)
+        run: npm test
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
       - name: Expo prebuild (generate android/)
         run: npx expo prebuild -p android --no-install
         env:
           CI: "1"
 
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('package.json') }}
+          restore-keys: gradle-
+
+      # Seeker is arm64; building all 4 ABIs quadruples native compile time.
+      - name: Limit native ABIs to arm64-v8a
+        run: |
+          if grep -q '^reactNativeArchitectures=' android/gradle.properties; then
+            sed -i 's/^reactNativeArchitectures=.*/reactNativeArchitectures=arm64-v8a/' android/gradle.properties
+          else
+            echo 'reactNativeArchitectures=arm64-v8a' >> android/gradle.properties
+          fi
+          grep reactNativeArchitectures android/gradle.properties
+
       - name: Build release APK (JS bundled, debug-keystore signed)
         working-directory: android
-        run: ./gradlew assembleRelease --no-daemon
+        run: ./gradlew assembleRelease --no-daemon --parallel
 
       - name: Show APK info
         run: |
