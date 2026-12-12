@@ -8,6 +8,8 @@
 // from the PROXY_BASE repository variable), or paste it in the Scan tab at
 // runtime. Empty means "not wired yet" and the UI says so honestly instead
 // of showing invented data.
-export const PROXY_BASE: string = (process.env.EXPO_PUBLIC_PROXY_BASE ?? '').replace(/\/+$/, '')
+export const PROXY_BASE: string = (
+  process.env.EXPO_PUBLIC_PROXY_BASE || 'https://long-tail-coingecko-proxy.vercel.app'
+).replace(/\/+$/, '')
 
 export const COINGECKO_ATTRIBUTION = 'Market data by CoinGecko'
