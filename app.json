@@ -12,7 +12,7 @@
       ],
       "package": "com.ferdizi.seekerscan",
       "predictiveBackGestureEnabled": false,
-      "versionCode": 2,
+      "versionCode": 3,
       "permissions": [
         "android.permission.CAMERA"
       ]
@@ -63,7 +63,7 @@
       "favicon": "./assets/images/favicon.png",
       "output": "static"
     },
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "Scan before you buy: plain-language Solana token risk verdicts from live CoinGecko onchain data, with Mobile Wallet Adapter connect and signing."
   }
 }

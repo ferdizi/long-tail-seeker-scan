@@ -25,7 +25,8 @@ Seeker Genesis Token detection from the official template.
 Download the latest release APK and install it (allow "install unknown
 apps" when Android asks):
 
-**[Download Seeker Scan APK](https://github.com/ferdizi/long-tail-seeker-scan/releases/latest)**
+**[Download Seeker Scan APK v1.0.2](https://github.com/ferdizi/long-tail-seeker-scan/releases/download/v1.0.2/seeker-scan-v1.0.2.apk)**
+([all releases](https://github.com/ferdizi/long-tail-seeker-scan/releases))
 
 The release APK bundles its JavaScript and is signed with the Expo template
 debug keystore, so it installs as-is on Seeker or any Android device. To try

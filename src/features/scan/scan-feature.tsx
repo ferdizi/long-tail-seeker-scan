@@ -88,7 +88,7 @@ export function ScanFeature() {
   }
 
   return (
-    <ScrollView style={styles.page} contentContainerStyle={styles.content}>
+    <ScrollView style={styles.page} contentContainerStyle={styles.content} contentInsetAdjustmentBehavior="automatic">
       <Text style={styles.title}>Scan before you buy</Text>
       <Text style={styles.subtitle}>
         Paste a Solana token address or scan its QR code. You get a plain-language risk verdict from live CoinGecko
@@ -189,7 +189,7 @@ export function ScanFeature() {
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  content: { padding: 16, gap: 14, paddingBottom: 40 },
+  content: { padding: 16, paddingTop: 24, gap: 14, paddingBottom: 40 },
   title: { fontSize: 28, fontWeight: '800' },
   subtitle: { fontSize: 15, lineHeight: 21, opacity: 0.75 },
   input: {
